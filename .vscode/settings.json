@@ -1,0 +1,8 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[sql]": { "editor.formatOnSave": false },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "tailwindCSS.experimental.configFile": "src/renderer/src/styles/theme.css",
+  "files.associations": { "*.css": "tailwindcss" }
+}

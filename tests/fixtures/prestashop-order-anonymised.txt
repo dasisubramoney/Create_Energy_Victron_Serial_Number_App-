@@ -1,0 +1,177 @@
+Order #9001 TESTREFAB
+Date
+07/12/2026 08:52:26
+Total
+R187,765.49
+Message
+0
+Products
+20
+Customer
+Distributor
+ Mr. Pieter Example #100
+Email:
+orders@example.co.za
+Account registered:
+01/01/2024 09:00:00
+SIRET
+0000000000000
+Validated orders placed:
+12
+Total spent since registration:
+R100,000.00
+Shipping address
+Pieter Example
+Example Solar (Pty) Ltd
+Vat Number:4000000001
+1 Test Street
+Testville
+0001 Testtown
+South Africa
+Gauteng
+0110000000
+0110000000
+Invoice address
+Pieter Example
+Example Solar (Pty) Ltd
+Vat Number:4000000001
+1 Test Street
+Testville
+0001 Testtown
+South Africa
+Gauteng
+0110000000
+0110000000
+Private note
+
+
+TESTREFAB we owe:
+2x Smartsolar MPPT 150/70- Tr
+12/12/26, 12:51 PM Order #9001 TESTREFAB
+https://shop.example/admin-redacted/index.php/sell/orders/9001/view?_token=REDACTED 1/3
+Messages (0)
+Products (20)
+Product
+Base
+price
+Tax included
+Quantity Available Total
+Tax included
+Invoice
+Victron VE.Direct to USB interface
+Reference number: ASS030530010
+Supplier reference: ASS030530010
+R373.42 10 1 R3,734.21 #TAXINVOICE000123
+Victron VE.Direct Cable 3m
+Reference number: ASS030530230
+Supplier reference: ASS030530230
+R189.12 10 13 R1,891.20 #TAXINVOICE000123
+Victron VE.Direct Bluetooth Smart dongle
+Reference number: ASS030536011
+Supplier reference: ASS030536011
+R536.41 10 5 R5,364.06 #TAXINVOICE000123
+Victron RS485 to USB interface 1.8m
+Reference number: ASS030572018
+Supplier reference: ASS030572018
+R373.42 3 3 R1,120.26 #TAXINVOICE000123
+Victron RS485 to USB interface 5m
+Reference number: ASS030572050
+Supplier reference: ASS030572050
+R421.56 3 3 R1,264.68 #TAXINVOICE000123
+Victron VE.Can to CAN-bus BMS type B Cable 5 m
+Reference number: ASS030720150
+Supplier reference: ASS030720150
+R189.81 5 5 R949.03 #TAXINVOICE000123
+Victron Blue Smart IP65 Charger 6V/12V-1.1 230V CEE 7/16 Retail
+Reference number: BPC120134034R
+Supplier reference: BPC120134034R
+R615.25 20 6 R12,305.00 #TAXINVOICE000123
+Victron Blue Smart IP65s Charger 12/4(1) 230V CEE 7/16 Retail 12V 4A
+Reference number: BPC120435034R
+Supplier reference: BPC120435034R
+R946.85 10 11 R9,468.50 #TAXINVOICE000123
+Victron Blue Smart IP65s Charger 12V/5A(1) 230V CEE 7/16 Retail 12V 5A
+Reference number: BPC120535034R
+Supplier reference: BPC120535034R
+R1,035.00 20 13 R20,700.00 #TAXINVOICE000123
+Victron Blue Smart IP65 Charger 12/10(1) 230V CEE 7/16 Retail 12V 10A
+Battery Charger
+Reference number: BPC121032034R
+Supplier reference: BPC121032034R
+R1,471.83 10 18 R14,718.30 #TAXINVOICE000123
+Victron Blue Smart IP67 Charger 12/25(1) 230V CEE 7/7 12V 25A
+Reference number: BPC122547006
+Supplier reference: BPC122547006
+R1,994.27 5 4 R9,971.35 #TAXINVOICE000123
+Victron Blue Smart IP22 Charger 12/30(3) 230V CEE 7/7 12V 30A Charger
+with 3 Outputs (10A per output, common ground)
+Reference number: BPC123048002
+Supplier reference: BPC123048002
+R2,287.92 1 -6 R2,287.92 #TAXINVOICE000123
+Victron GX Touch 70 (Touch Screen for Cerbo-S GX and Cerbo GX)
+Reference number: BPP900455070
+Supplier reference: BPP900455070
+R4,371.02 1 1 R4,371.02 #TAXINVOICE000123
+Victron Orion-TR-SMART Non Isolated DC to DC Battery Charger 12/12-30A
+Reference number: ORI121236140 R2,406.66 10 3 R24,066.60 #TAXINVOICE000123
+Victron Phoenix Inverter 12/250 230V VE.Direct IEC
+Reference number: PIN121251110
+Supplier reference: PIN121251110
+R1,079.68 6 2 R6,478.08 #TAXINVOICE000123
+Victron Phoenix Inverter 12/375 230V VE.Direct IEC
+Reference number: PIN121371110
+Supplier reference: PIN121371100
+R1,318.76 6 4 R7,912.56 #TAXINVOICE000123
+Victron Phoenix Inverter 12/500 230V VE.Direct IEC
+Reference number: PIN121501110
+Supplier reference: PIN121501100
+R1,650.82 6 7 R9,904.92 #TAXINVOICE000123
+12/12/26, 12:51 PM Order #9001 TESTREFAB
+https://shop.example/admin-redacted/index.php/sell/orders/9001/view?_token=REDACTED 2/3
+Product
+Base
+price
+Tax included
+Quantity Available Total
+Tax included
+Invoice
+Victron SmartSolar MPPT 75/15 Retail Solar Charge Controller 12V/24V
+Reference number: SCC075015060R
+Supplier reference: SCC075015060R
+R791.89 20 13 R15,837.80 #TAXINVOICE000123
+Victron SmartSolar MPPT 100/20 (up to 48V) Retail Solar Charge Controller
+12V/24V/48V
+Reference number: SCC110020160R
+Supplier reference: SCC110020160R
+R1,035.00 20 22 R20,700.00 #TAXINVOICE000123
+Victron SmartSolar MPPT 100/30 Solar Charge Controller 12V/24V
+Reference number: SCC110030210
+Supplier reference: SCC110030210
+R1,472.00 10 11 R14,720.00 #TAXINVOICE000123
+For this customer group, prices are displayed as: Tax included. Merchandise returns are disabled
+Name Value
+1C - R0.01
+Products
+R187,765.49
+Discounts
+-R0.01
+Shipping
+R0.01
+Total
+R187,765.49
+Status (3)
+DELIVERY COMPLETE - AWAITING PAYMENT Stores User 11/12/2026 16:22:42
+On backorder (not paid) 07/12/2026 08:52:37
+Awaiting bank wire payment 07/12/2026 08:52:34
+DELIVERY COMPLETE - AWAITING PAYMENT 
+Documents (2)
+Date Document Number Amount
+11/12/2026 Invoice #TAXINVOICE000123 R187,765.49
+11/12/2026 Delivery slip #DEL000456 R187,765.49
+Carriers (1)
+Date Carrier Weight Shipping cost Tracking number
+07/12/2026 Client Collect at Create Energy 225.354 kg R0.01
+Payment (0)
+Date Payment method Transaction ID Amount Invoice Employee
+12/12/26, 12:51 PM Order #9001 TESTREFAB
+https://shop.example/admin-redacted/index.php/sell/orders/9001/view?_token=REDACTED 3/3

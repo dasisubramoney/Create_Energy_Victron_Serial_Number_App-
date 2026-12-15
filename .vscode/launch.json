@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Main process",
+      "type": "node",
+      "request": "launch",
+      "cwd": "${workspaceFolder}",
+      "runtimeExecutable": "${workspaceFolder}/node_modules/.bin/electron-vite.cmd",
+      "runtimeArgs": ["--sourcemap"],
+      "env": { "REMOTE_DEBUGGING_PORT": "9222" }
+    },
+    {
+      "name": "Renderer",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}/src/renderer",
+      "timeout": 60000
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Main and renderer",
+      "configurations": ["Main process", "Renderer"],
+      "presentation": { "order": 1 }
+    }
+  ]
+}

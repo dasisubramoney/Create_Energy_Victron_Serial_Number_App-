@@ -1,0 +1,16 @@
+node_modules/
+out/
+dist/
+test-results/
+playwright-report/
+coverage/
+*.log
+.env*
+!.env.example
+/brief/sample-order-*.pdf
+/brief/*-order-*.pdf
+# The client's Victron price list: not published. Tests that read it skip when it is missing.
+/brief/Pricelist_*.pdf
+*.tsbuildinfo
+.DS_Store
+Thumbs.db

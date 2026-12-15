@@ -1,0 +1,179 @@
+/*
+  Create Energy design tokens. DESIGN.md explains each one and lists contrast ratios;
+  `npm run contrast` recomputes them from this file. Tailwind's default palette, shadows
+  and type scale are cleared so only these values can be used.
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  --*: initial;
+
+  --color-ink: #0a0a0a;
+  --color-muted: #55595d;
+  --color-ground: #f4f4f2;
+  --color-surface: #ffffff;
+  --color-rule: #deded9;
+  --color-rule-inner: #eeeeea;
+  --color-field: #85898c;
+  --color-field-fill: #fbfbfa;
+  --color-lime: #8ef81c;
+  --color-line-active: #f2fde6;
+
+  --color-outstanding: #8a4205;
+  --color-outstanding-tint: #fbebd9;
+  --color-complete: #3a6e0a;
+  --color-complete-tint: #e9f7da;
+  --color-problem: #7e1c15;
+  --color-problem-tint: #f7e1df;
+  --color-warning: #6e3504;
+  --color-warning-tint: #fbebd9;
+
+  --font-sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', Consolas, ui-monospace, monospace;
+
+  --text-caps: 11px;
+  --text-caps--line-height: 16px;
+  --text-caps--letter-spacing: 0.06em;
+  --text-sm: 12px;
+  --text-sm--line-height: 18px;
+  --text-base: 13px;
+  --text-base--line-height: 20px;
+  --text-md: 15px;
+  --text-md--line-height: 22px;
+  --text-lg: 18px;
+  --text-lg--line-height: 24px;
+  --text-scan: 22px;
+  --text-scan--line-height: 28px;
+  --text-title: 30px;
+  --text-title--line-height: 34px;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --spacing: 4px;
+  --radius-sm: 2px;
+
+  --breakpoint-md: 1100px;
+  --breakpoint-lg: 1300px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+}
+
+@layer components {
+  .caps {
+    font-size: var(--text-caps);
+    line-height: var(--text-caps--line-height);
+    letter-spacing: var(--text-caps--letter-spacing);
+    text-transform: uppercase;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-muted);
+  }
+
+  .field {
+    border: 1px solid var(--color-field);
+    background: var(--color-surface);
+    padding: 5px 8px;
+    min-height: 32px;
+    border-radius: 0;
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 0;
+    border-color: var(--color-ink);
+  }
+  .field[aria-invalid='true'] {
+    border-color: var(--color-problem);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border: 1px solid var(--color-ink);
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-semibold);
+  }
+  .btn-primary {
+    background: var(--color-ink);
+    color: var(--color-surface);
+  }
+  .btn-secondary {
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: var(--font-weight-normal);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn .key {
+    font-family: var(--font-mono);
+    font-weight: var(--font-weight-normal);
+    color: var(--color-muted);
+  }
+  .btn-primary .key {
+    color: var(--color-lime);
+  }
+
+  .ledger {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+  .ledger th,
+  .ledger td {
+    border-bottom: 1px solid var(--color-rule);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: middle;
+  }
+  .ledger thead th {
+    position: sticky;
+    top: 0;
+    background: var(--color-surface);
+    border-bottom: 2px solid var(--color-ink);
+    font-size: var(--text-caps);
+    letter-spacing: var(--text-caps--letter-spacing);
+    text-transform: uppercase;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-muted);
+  }
+  .ledger .num {
+    text-align: right;
+  }
+  .ledger tbody tr:last-child > * {
+    border-bottom: none;
+  }
+}
