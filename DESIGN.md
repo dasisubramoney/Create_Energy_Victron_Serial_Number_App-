@@ -103,7 +103,7 @@ Numbers are tabular everywhere (`font-variant-numeric: tabular-nums` on `body`) 
 - Header: white, caps style, 2 px ink rule underneath, sticky when the table scrolls.
 - Rows: 1 px `rule` between rows, none after the last row. No zebra stripes.
 - Numbers right-aligned (`.num`). References and serials in mono, in the first column, as row headers (`<th scope="row">`).
-- Quantity-only lines (`ASS…`) have an empty Serialised cell and "Quantity only: count it" under the product. They count toward completion like every other line, through the No serial column.
+- Quantity-only lines (references starting `ASS`) have an empty Serialised cell and "Quantity only: count it" under the product. They count toward completion like every other line, through the No serial column.
 - On the Serialise screen the last column holds a secondary button: "No serial number" on serial-tracked lines, "Count" on quantity-only lines. It opens a quantity box in the side panel, ruled in ink like the scan box.
 
 ## Buttons and fields
@@ -157,3 +157,12 @@ Not on buttons, not as a loader, not as a divider between sections, not animated
 | Four sections: Orders, Serialise, Products, Settings   | A dashboard home screen with KPI cards     |
 | Lime for the four uses listed above                    | Lime text, lime buttons, lime backgrounds  |
 | Instant feedback (banner and sound on every scan)      | Fades, bounces, animated counters          |
+
+## Audit rules added in Phase 9
+
+- Checkboxes and radio buttons are ink (`accent-color` in `theme.css`), never the browser's blue.
+- A disabled black button shows its key hint in white: lime is never drawn on grey.
+- Mono is for order numbers, references, serials and keys. Headings that are words ("New order", "Manual order") are in the sans.
+- Numbers that are not codes (sizes, counts) are in the sans with tabular figures.
+- The Word certificate carries the same pulse line as the PDF, as an image from `npm run pulse-image`. Change the line in `src/main/export/pulse.ts`, then run the script.
+- The PDF page footer embeds IBM Plex Sans; Chromium's footer cannot see the page's fonts.

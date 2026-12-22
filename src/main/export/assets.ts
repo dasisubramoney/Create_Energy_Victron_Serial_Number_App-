@@ -1,6 +1,7 @@
 // Fonts and logo for documents, bundled into main as data URLs so a document never loads a file
 // or anything else from outside. IBM Plex is under the SIL Open Font License (see assets/fonts).
 import logo from '../../renderer/src/assets/create-energy-logo.png?inline'
+import pulse from './images/pulse.png?inline'
 import mono400 from '../../renderer/src/assets/fonts/ibm-plex-mono-latin-400-normal.woff2?inline'
 import mono600 from '../../renderer/src/assets/fonts/ibm-plex-mono-latin-600-normal.woff2?inline'
 import monoExt400 from '../../renderer/src/assets/fonts/ibm-plex-mono-latin-ext-400-normal.woff2?inline'
@@ -32,6 +33,12 @@ export const FONT_FACES_CSS = faces
   ])
   .join('\n')
 
+/**
+ * IBM Plex Sans regular, Latin only, for the PDF page footer. Chromium draws the footer as a separate
+ * page that does not see the certificate's fonts, so it needs its own copy.
+ */
+export const FOOTER_FONT_CSS = `@font-face{font-family:'IBM Plex Sans';font-weight:400;font-style:normal;src:url(${sans400}) format('woff2')}`
+
 export const LOGO_DATA_URL: string = logo
 
 /** The logo as PNG bytes, for the Word document. */
@@ -40,3 +47,8 @@ export function logoPng(): Buffer {
 }
 
 export const LOGO_SIZE = { width: 282, height: 102 }
+
+/** The letterhead pulse line as PNG bytes, for the Word document. 2752 x 64 px: 182 x 4 mm at four times screen resolution. */
+export function pulsePng(): Buffer {
+  return Buffer.from(pulse.slice(pulse.indexOf(',') + 1), 'base64')
+}

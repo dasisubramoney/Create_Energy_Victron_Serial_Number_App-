@@ -8,21 +8,22 @@ The full brief is in [BUILD_PROMPT.md](BUILD_PROMPT.md). Visual rules are in [DE
 
 ## Status
 
-Phases 2 (foundation), 3 (data layer), 4 (importers), 5 (screens), 6 (export), 7 (data safety) and 8 (hardening) are done, plus counting units that have no serial number. What is left before release: a code signing certificate, and the install test on a clean client PC (checklist below).
+Phases 2 (foundation), 3 (data layer), 4 (importers), 5 (screens), 6 (export), 7 (data safety), 8 (hardening) and 9 (design audit) are done, plus counting units that have no serial number. What is left before release: a code signing certificate, and the install test on a clean client PC (checklist below).
 
 ## What has been built
 
-| Phase               | What it delivered                                                                                                                                                                                                                                                                                                                      |
-| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2. Foundation       | Electron, React and TypeScript with electron-vite; the security settings; the typed preload API; SQLite with migrations; the Create Energy theme and self-hosted IBM Plex fonts; `DESIGN.md`; the app shell with Orders, Serialise, Products and Settings; VS Code config; installer config. A PC code per PC for certificate numbers. |
-| 3. Data layer       | Orders, lines, batches, serials, products, customers and the audit log. Quantities and status derived in queries. Every rule in the brief's section D enforced in code and again by database triggers, with unit tests.                                                                                                                |
-| 4. Importers        | Victron price list import (PDF, Excel or CSV) with a dry-run report before anything is saved. PrestaShop order PDF import with a review screen. Prices are never read or stored: the app works on quantities only.                                                                                                                     |
-| 5. Screens          | Orders list and search (a serial finds its order), order edit, and the Serialise screen: scan field, beeps, duplicate and wrong-barcode checks, "which line" prompt, click a line (or Alt+1 to 9) to send every scan to that product until you click another, undo, finish batch.                                                      |
-| 6. Export           | Serial number certificate as PDF and Word on the Create Energy letterhead, plus CSV and Excel serial lists. Preview, file naming, certificate numbers, export history, batch locking.                                                                                                                                                  |
-| Extra: no serial    | A **No serial number** button (or **Count**) on every line: enter a quantity instead of scanning. Counted units fill the line like serials, show on certificates and serial lists, and can be undone or voided.                                                                                                                        |
-| Extra: batch export | After each batch, **Export batch N** and Ctrl+E open the export with that batch chosen. The export button is always next to the batch buttons on the Serialise screen.                                                                                                                                                                 |
-| 7. Data safety      | Daily automatic backup, Back up now, restore from a listed backup or any file (safety copy first), 30-day retention, integrity check on every start and on request, a damaged database opens read-only with a link to restore.                                                                                                         |
-| 8. Hardening        | Security tests, `npm audit` fixes, timings against every target in the brief, a forced-close test mid-batch, scaling tests at 125% and 150% (which found and fixed the scan panel covering the lines table on smaller screens), installer built and checked. See "Hardening checks".                                                   |
+| Phase               | What it delivered                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2. Foundation       | Electron, React and TypeScript with electron-vite; the security settings; the typed preload API; SQLite with migrations; the Create Energy theme and self-hosted IBM Plex fonts; `DESIGN.md`; the app shell with Orders, Serialise, Products and Settings; VS Code config; installer config. A PC code per PC for certificate numbers.                                                                                                            |
+| 3. Data layer       | Orders, lines, batches, serials, products, customers and the audit log. Quantities and status derived in queries. Every rule in the brief's section D enforced in code and again by database triggers, with unit tests.                                                                                                                                                                                                                           |
+| 4. Importers        | Victron price list import (PDF, Excel or CSV) with a dry-run report before anything is saved. PrestaShop order PDF import with a review screen. Prices are never read or stored: the app works on quantities only.                                                                                                                                                                                                                                |
+| 5. Screens          | Orders list and search (a serial finds its order), order edit, and the Serialise screen: scan field, beeps, duplicate and wrong-barcode checks, "which line" prompt, click a line (or Alt+1 to 9) to send every scan to that product until you click another, undo, finish batch.                                                                                                                                                                 |
+| 6. Export           | Serial number certificate as PDF and Word on the Create Energy letterhead, plus CSV and Excel serial lists. Preview, file naming, certificate numbers, export history, batch locking.                                                                                                                                                                                                                                                             |
+| Extra: no serial    | A **No serial number** button (or **Count**) on every line: enter a quantity instead of scanning. Counted units fill the line like serials, show on certificates and serial lists, and can be undone or voided.                                                                                                                                                                                                                                   |
+| Extra: batch export | After each batch, **Export batch N** and Ctrl+E open the export with that batch chosen. The export button is always next to the batch buttons on the Serialise screen.                                                                                                                                                                                                                                                                            |
+| 7. Data safety      | Daily automatic backup, Back up now, restore from a listed backup or any file (safety copy first), 30-day retention, integrity check on every start and on request, a damaged database opens read-only with a link to restore.                                                                                                                                                                                                                    |
+| 8. Hardening        | Security tests, `npm audit` fixes, timings against every target in the brief, a forced-close test mid-batch, scaling tests at 125% and 150% (which found and fixed the scan panel covering the lines table on smaller screens), installer built and checked. See "Hardening checks".                                                                                                                                                              |
+| 9. Design audit     | Every screen and both certificate formats checked against the brief's section B. Fixed: the pulse line missing from the Word letterhead, a blank last page in Word, a header breaking mid-word in Word, the PDF footer falling back to Arial, default blue checkboxes and radio buttons, lime on a greyed-out button, a heading in the wrong font, a privacy note that promised a feature the screens do not offer, and more. See "Design audit". |
 
 ## Screens
 
@@ -98,17 +99,18 @@ Open the folder in VS Code and install the recommended extensions when prompted 
 
 ## Scripts
 
-| Command                  | What it does                                                                            |
-| ------------------------ | --------------------------------------------------------------------------------------- |
-| `npm run dev`            | Run the app in development                                                              |
-| `npm run build`          | Type check, then build main, preload and renderer into `out/`                           |
-| `npm test`               | Unit tests (Vitest)                                                                     |
-| `npm run test:e2e`       | Build, then drive the real app with Playwright                                          |
-| `npm run lint`           | ESLint                                                                                  |
-| `npm run typecheck`      | TypeScript, both projects                                                               |
-| `npm run contrast`       | Print the colour contrast table for DESIGN.md                                           |
-| `npm run dist`           | Build the Windows installer into `dist/`                                                |
-| `npm run smoke:packaged` | Start the built `dist/win-unpacked` app three times: start-up time and lock-down checks |
+| Command                  | What it does                                                                                   |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| `npm run dev`            | Run the app in development                                                                     |
+| `npm run build`          | Type check, then build main, preload and renderer into `out/`                                  |
+| `npm test`               | Unit tests (Vitest)                                                                            |
+| `npm run test:e2e`       | Build, then drive the real app with Playwright                                                 |
+| `npm run lint`           | ESLint                                                                                         |
+| `npm run typecheck`      | TypeScript, both projects                                                                      |
+| `npm run contrast`       | Print the colour contrast table for DESIGN.md                                                  |
+| `npm run dist`           | Build the Windows installer into `dist/`                                                       |
+| `npm run smoke:packaged` | Start the built `dist/win-unpacked` app three times: start-up time and lock-down checks        |
+| `npm run pulse-image`    | Redraw the letterhead pulse line for the Word certificate (`src/main/export/images/pulse.png`) |
 
 ## Debugging in VS Code
 
@@ -123,7 +125,7 @@ src/preload     The only bridge to the renderer: window.ce
 src/renderer    React UI (Tailwind with the custom theme only)
 src/shared      Types, Zod schemas, CSP, time formatting, contrast checks
 tests/unit      Vitest
-e2e             Playwright tests against the built app
+e2e             Playwright tests against the built app (audit.spec.ts writes the design audit screenshots)
 build           Installer resources (icon)
 brief           Client files: the logo is in the repository; the price list and sample orders are not
 ```
@@ -174,6 +176,39 @@ Not run on the development PC, so as not to disturb its own copy. On a Windows 1
 4. Upgrade: run the next version's installer over it. The orders, batches, exports and settings must all still be there, and Settings shows the new version.
 5. Uninstall from Settings > Apps. The program goes; `%APPDATA%\Create Energy Serials` (database and settings) and the backup folder stay. Reinstall and check the data is still there.
 6. Pull the power (or end the task in Task Manager) with a batch open and a few scans in. On restart the batch is still open with every accepted scan.
+
+## Design audit (Phase 9)
+
+`e2e/audit.spec.ts` walks through every screen in its main states and writes screenshots, plus the PDF certificate, Word certificate and Excel serial list, to `test-results/audit/`. Run it with `npx playwright test e2e/audit.spec.ts` after any visual change, and check the pictures against section B of the brief. To see the Word file as Word lays it out, open it in Word or save it as PDF from Word.
+
+Checked automatically: no gradients, blur, shadows, rounded corners, animation or emoji; no colour outside `theme.css` (Tailwind's own palette is switched off); lime only on the nav underline, the scan field focus ring, the pulse line and key hints on black buttons; the pulse line only under the app header and the certificate letterhead; no banned words, em dashes, "Welcome", "Oops" or "Something went wrong"; no `console.log`; no comments about AI or "generated" code.
+
+Found and fixed:
+
+| Where            | Problem                                                                                             | Fix                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Word certificate | Plain rule under the letterhead, no pulse line                                                      | The PDF's pulse line drawn to a PNG by `npm run pulse-image` and placed in the letterhead |
+| Word certificate | A blank last page                                                                                   | The closing paragraph Word needs after a table is now 1 pt high                           |
+| Word certificate | "OUTSTANDING" broke mid-word in the quantity-only table                                             | Wider column                                                                              |
+| PDF certificate  | Page footer in Arial, 2 mm out of line with the text                                                | IBM Plex embedded in the footer, same 14 mm margin as the page                            |
+| Every screen     | Checkboxes and radio buttons in Chromium's default blue                                             | Ink (`accent-color`)                                                                      |
+| Export           | Lime key hint on a greyed-out black button                                                          | White hint while the button is disabled                                                   |
+| New order        | "New order" heading in the mono face kept for order numbers                                         | Sans for words, mono only for an order number or reference                                |
+| Serialise        | A serial saved with a format warning looked like any other once the banner went                     | Stays marked "check label" in the batch feed                                              |
+| Serialise        | "No orders match" with nothing typed on a new PC; the intro left out searching by serial            | "No orders yet" with where to add one; serial added to the intro                          |
+| Settings         | Privacy note said a customer's details "can be exported or removed on request"; no screen does this | Says to ask the maintainer; a screen for it is an open item                               |
+| Settings         | Backup sizes in mono, with a wide gap before KB                                                     | Sans with tabular figures                                                                 |
+| Code comments    | Four comments called exported documents "generated"                                                 | Reworded                                                                                  |
+
+### Five things that still look generic
+
+The five places most like a stock admin app, each with a Create Energy replacement for the client to choose from:
+
+1. **Status chips.** Rounded-feeling tinted badges ("Part serialised: 7 outstanding") are the standard SaaS status pill. Replacement: a despatch stamp, an ink-bordered box in mono capitals like a GRV or "CHECKED" stamp on the stores' paperwork: `PART 7 OUT`, `COMPLETE`, `CANCELLED`, the same mark on screen and on the certificate.
+2. **Empty states.** A white box with one sentence. Replacement: the stores team's real first step, specific to PrestaShop: "In PrestaShop open the order, press Ctrl+P and save it as PDF. Then press Ctrl+I here." with the order page's own field names shown as they appear in the shop.
+3. **Settings.** Six stacked white cards with their own Save buttons, like every admin panel. Replacement: a commissioning sheet for a new stores PC, the way Create Energy commissions a Victron install: Name, PC code, backup folder on OneDrive, price list loaded, scanner tested, each ticked off with the date it was done; the full forms open from each line.
+4. **The certificate's "Received by" box.** A generic signature block, which also lands alone on page 2 of the PDF when the page is nearly full. Replacement: Create Energy's own delivery details from their delivery slip, such as waybill or courier, "Checked by" for the stores person and "Received by" for the customer, kept on the same page as the last table. Needs a sample delivery slip from the client.
+5. **Products list.** One long table with a tick box per row. Replacement: grouped by the Victron price list's own sections (MPPT solar charge controllers, inverters, batteries, cables), with serial numbers switched per section in one action, which is how the team thinks about "which families need serials" (an open item).
 
 ## Database
 
@@ -269,6 +304,9 @@ To settle with Create Energy before release:
 - An app icon in place of the placeholder.
 - A code signing certificate, then the install test on a clean PC.
 - The backup folder on each PC should be set to its OneDrive folder.
+- A screen to remove a customer's personal details on request (POPIA). `anonymiseCustomer` in `src/main/data/customers.ts` does the work but no screen calls it yet.
+- Customers are matched by VAT number first. An order typed in with a new company name but a VAT number already in the app is put under the existing customer, and the typed name is not used. Confirm this is wanted, or warn when the names differ.
+- Which of the five generic-looking items under "Design audit" to replace.
 
 Known limits:
 

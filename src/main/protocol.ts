@@ -10,17 +10,17 @@ import { contentSecurityPolicy } from '@shared/csp'
 export const APP_SCHEME = 'app'
 export const APP_HOST = 'bundle'
 export const APP_ORIGIN = `${APP_SCHEME}://${APP_HOST}`
-/** Generated documents (certificate HTML for printing, PDFs for preview). Never the app window. */
+/** Exported documents (certificate HTML for printing, PDFs for preview). Never the app window. */
 export const DOC_HOST = 'doc'
 export const DOC_ORIGIN = `${APP_SCHEME}://${DOC_HOST}`
 
-// Documents have no scripts. Styles are inline in the generated page; fonts and images are data URLs.
+// Documents have no scripts. Styles are inline in the page; fonts and images are data URLs.
 const DOC_CSP =
   "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; script-src 'none'; base-uri 'none'; form-action 'none'"
 
 const documents = new Map<string, { body: Buffer; type: string }>()
 
-/** Serves a generated document at app://doc/<random>.<ext> until release() is called. */
+/** Serves an exported document at app://doc/<random>.<ext> until release() is called. */
 export function hostDocument(body: Buffer | string, ext: 'html' | 'pdf'): { url: string; release: () => void } {
   const name = `${randomUUID()}.${ext}`
   const type = ext === 'html' ? 'text/html; charset=utf-8' : 'application/pdf'

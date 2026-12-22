@@ -223,7 +223,7 @@ export function BackupPanel() {
                   <td>{formatDisplayTime(b.takenAt)}</td>
                   <td>{KIND[b.kind]}</td>
                   <td className="font-mono">{b.pcCode}</td>
-                  <td className="num font-mono">{size(b.bytes)}</td>
+                  <td className="num">{size(b.bytes)}</td>
                   <td>
                     <button
                       type="button"

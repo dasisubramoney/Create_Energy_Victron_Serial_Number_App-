@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router'
 import type { LineChoice, LineProgress, ScanOutcome } from '@shared/domain'
 import type { SerialiseView } from '@shared/screens'
 import { formatDisplayDate, formatDisplayTime } from '@shared/time'
+import { looksLikeVictronSerial } from '@shared/serials'
 import { EmptyState, Key } from '../components/EmptyState'
 import { Notice, StatusChip, ToneShape, statusText, type Tone } from '../components/Status'
 import { errorText, useDebounced, useLoad } from '../lib/load'
@@ -76,7 +77,8 @@ export function SerialisePage() {
           Serialise
         </h1>
         <EmptyState>
-          Find the order by order ID, reference, invoice number or customer, then press <Key>F9</Key> to start a batch.
+          Find the order by order ID, reference, invoice number, customer or serial, then press <Key>F9</Key> to start a
+          batch.
         </EmptyState>
         {finder}
       </section>
@@ -160,7 +162,11 @@ function OrderFinder({ onPick, onClose }: { onPick: (orderId: string) => void; o
           </li>
         ))}
       </ul>
-      {result.data && rows.length === 0 && !match && <p className="mt-2 text-muted">No orders match.</p>}
+      {result.data && rows.length === 0 && !match && (
+        <p className="mt-2 text-muted">
+          {query.trim() ? 'No orders match.' : 'No orders yet. Import or type one in on the Orders screen.'}
+        </p>
+      )}
       <p className="mt-2 text-sm text-muted">Up and down to choose, Enter to open{onClose ? ', Esc to close' : ''}.</p>
     </div>
   )
@@ -663,25 +669,39 @@ function SerialiseOrder({ orderId, paused }: { orderId: string; paused: boolean 
   const countingLine = counting ? (byLine.get(counting) ?? null) : null
   const batchUnits = view.batchSerials.length + view.batchCounts.reduce((n, c) => n + c.qty, 0)
   const feed = [
-    ...view.batchSerials.map((s) => ({
-      key: s.id,
-      serial: s.serial,
-      text: byLine.get(s.lineId)?.reference ?? '',
-      tone: 'complete' as Tone,
-      at: s.scannedAt,
-      accepted: true
-    })),
+    // A serial saved with a format warning stays marked, so the label can still be checked after the banner has gone.
+    ...view.batchSerials.map((s) => {
+      const check = !looksLikeVictronSerial(s.serial)
+      return {
+        key: s.id,
+        serial: s.serial,
+        text: `${byLine.get(s.lineId)?.reference ?? ''}${check ? ', check label' : ''}`,
+        tone: (check ? 'warning' : 'complete') as Tone,
+        at: s.scannedAt,
+        accepted: true,
+        check
+      }
+    }),
     ...view.batchCounts.map((c) => ({
       key: c.id,
       serial: `${unitsText(c.qty)}, no serial`,
       text: byLine.get(c.lineId)?.reference ?? '',
       tone: 'complete' as Tone,
       at: c.countedAt,
-      accepted: true
+      accepted: true,
+      check: false
     })),
     ...rejected
       .filter((r) => r.batchId === openBatch?.id)
-      .map((r) => ({ key: `r${r.id}`, serial: r.serial, text: r.text, tone: r.tone, at: r.at, accepted: false }))
+      .map((r) => ({
+        key: `r${r.id}`,
+        serial: r.serial,
+        text: r.text,
+        tone: r.tone,
+        at: r.at,
+        accepted: false,
+        check: false
+      }))
   ].sort((a, b) => (a.at < b.at ? 1 : a.at > b.at ? -1 : 0))
 
   return (
@@ -961,16 +981,18 @@ function SerialiseOrder({ orderId, paused }: { orderId: string; paused: boolean 
                   <li
                     key={f.key}
                     className={`flex items-center gap-2 border-b border-rule-inner px-4 py-1.5 last:border-b-0 ${
-                      f.accepted
+                      f.accepted && !f.check
                         ? ''
                         : f.tone === 'warning'
                           ? 'bg-warning-tint text-warning'
                           : 'bg-problem-tint text-problem'
                     }`}
                   >
-                    {!f.accepted && <ToneShape tone={f.tone} size={12} />}
+                    {(!f.accepted || f.check) && <ToneShape tone={f.tone} size={12} />}
                     <span className="font-mono font-semibold">{f.serial}</span>
-                    <span className={`ml-auto text-sm ${f.accepted ? 'text-muted' : 'font-semibold'}`}>{f.text}</span>
+                    <span className={`ml-auto text-sm ${f.accepted && !f.check ? 'text-muted' : 'font-semibold'}`}>
+                      {f.text}
+                    </span>
                   </li>
                 ))}
               </ol>

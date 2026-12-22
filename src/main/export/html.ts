@@ -1,7 +1,8 @@
 // The certificate as an HTML page for printToPDF. Every value goes through esc(); the page
 // has no scripts and loads nothing: fonts and logo are inline data URLs.
 import type { CertificateData } from '@shared/documents'
-import { FONT_FACES_CSS, LOGO_DATA_URL } from './assets'
+import { FONT_FACES_CSS, FOOTER_FONT_CSS, LOGO_DATA_URL } from './assets'
+import { PULSE_CSS, PULSE_HTML } from './pulse'
 import {
   BATCH_HEADERS,
   batchRow,
@@ -45,9 +46,8 @@ body{font-family:'IBM Plex Sans',sans-serif;font-size:9pt;line-height:1.4;color:
 .letterhead img{height:15mm;width:auto;display:block}
 .company{text-align:right;font-size:8pt;color:#55595D}
 .company b{display:block;font-size:10pt;color:#0A0A0A}
-.pulse{display:flex;align-items:flex-end;height:4mm;margin:2.5mm 0 5mm}
-.pulse .rule{border-bottom:1.2pt solid #0A0A0A;margin-bottom:.6mm}
-.pulse svg{display:block;flex:none}
+${PULSE_CSS}
+.pulse{margin:2.5mm 0 5mm}
 .title{display:flex;justify-content:space-between;align-items:flex-start;gap:8mm;border-bottom:1.5pt solid #0A0A0A;padding-bottom:3mm}
 h1{font-size:17pt;line-height:1.15;margin:0;font-weight:700}
 .docno{text-align:right}
@@ -82,7 +82,7 @@ thead{display:table-header-group}
 .note{color:#55595D;font-size:8pt;margin-top:3mm}
 `
 
-const PULSE = `<div class="pulse" aria-hidden="true"><div class="rule" style="width:22mm"></div><svg width="28" height="14" viewBox="0 0 28 14"><path d="M0 11.25l8-9 7 11 6-6 7 4" fill="none" stroke="#8EF81C" stroke-width="2.5"/></svg><div class="rule" style="flex:1"></div></div>`
+const PULSE = PULSE_HTML
 
 function fields(rows: [string, string][], monoLabels: string[] = []): string {
   return `<dl>${rows
@@ -183,5 +183,5 @@ ${quantityOnly}
 
 /** Footer printed on every page by printToPDF. Uses Chromium's pageNumber and totalPages classes. */
 export function footerTemplate(text: string): string {
-  return `<div style="width:100%;padding:0 12mm;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:7.5px;color:#55595D;display:flex;justify-content:space-between"><span>${esc(text)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`
+  return `<style>${FOOTER_FONT_CSS}</style><div style="width:100%;padding:0 14mm;font-family:'IBM Plex Sans',Arial,sans-serif;font-size:8px;color:#55595D;display:flex;justify-content:space-between"><span>${esc(text)}</span><span>Page <span class="pageNumber"></span> of <span class="totalPages"></span></span></div>`
 }

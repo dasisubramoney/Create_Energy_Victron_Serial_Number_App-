@@ -446,8 +446,8 @@ export function SettingsPage() {
             recognised if it is imported again.
           </p>
           <p>
-            A customer's personal details can be exported or removed on request. Their serial records stay, linked to an
-            anonymised customer.
+            If a customer asks for their personal details to be removed, ask the app's maintainer. Their serial records
+            stay, linked to an anonymised customer.
           </p>
         </div>
       </Panel>

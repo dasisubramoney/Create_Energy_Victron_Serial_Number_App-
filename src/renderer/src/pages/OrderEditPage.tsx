@@ -223,7 +223,10 @@ export function OrderEditPage() {
       <div className="flex flex-wrap items-end gap-4">
         <div>
           <div className="caps">{order?.source === 'pdf-import' ? 'PrestaShop order' : 'Manual order'}</div>
-          <h1 className="font-mono text-title font-semibold">
+          {/* Mono for an order number or reference only; words stay in the sans. */}
+          <h1
+            className={`text-title font-semibold ${order && (order.psOrderId ?? order.psReference) ? 'font-mono' : ''}`}
+          >
             {order ? (order.psOrderId ?? order.psReference ?? 'Manual order') : 'New order'}
           </h1>
         </div>

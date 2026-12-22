@@ -5,6 +5,7 @@ import {
   Document,
   Footer,
   ImageRun,
+  LineRuleType,
   Packer,
   PageNumber,
   Paragraph,
@@ -20,7 +21,7 @@ import {
   type ITableCellBorders
 } from 'docx'
 import type { CertificateData } from '@shared/documents'
-import { LOGO_SIZE, logoPng } from './assets'
+import { LOGO_SIZE, logoPng, pulsePng } from './assets'
 import {
   BATCH_HEADERS,
   batchRow,
@@ -261,15 +262,28 @@ export async function certificateDocx(d: CertificateData): Promise<Buffer> {
     rows: [
       new TableRow({
         children: [
-          cell([new Paragraph({ children: [logo] })], { width: half, borders: { ...noBorders, bottom: line(10) } }),
+          cell([new Paragraph({ children: [logo] })], { width: half, borders: noBorders }),
           cell(
             [
               para([run(d.company.name, { bold: true, size: 20 })], { align: 'right' }),
               ...letterheadLines(d).map((l) => para([run(l, { muted: true, size: 16 })], { align: 'right' }))
             ],
-            { width: CONTENT - half, borders: { ...noBorders, bottom: line(10) } }
+            { width: CONTENT - half, borders: noBorders }
           )
         ]
+      })
+    ]
+  })
+
+  // The pulse line under the letterhead, the same drawing as on the PDF. 182 mm wide at 96 px an inch.
+  const pulse = new Paragraph({
+    spacing: { before: 80, after: 200 },
+    children: [
+      new ImageRun({
+        type: 'png',
+        data: pulsePng(),
+        transformation: { width: 688, height: 16 },
+        altText: { name: 'Pulse line', description: 'Letterhead rule', title: 'Pulse line' }
       })
     ]
   })
@@ -425,7 +439,7 @@ export async function certificateDocx(d: CertificateData): Promise<Buffer> {
         },
         children: [
           letterhead,
-          para('', { after: 160 }),
+          pulse,
           title,
           details,
           followup,
@@ -442,7 +456,7 @@ export async function certificateDocx(d: CertificateData): Promise<Buffer> {
           ...(qtyOnly.length
             ? [
                 heading('Quantity-only lines'),
-                ledger(QTY_HEADERS, qtyOnly.map(qtyRow), [20, 44, 11, 14, 11], {
+                ledger(QTY_HEADERS, qtyOnly.map(qtyRow), [20, 38, 11, 15, 16], {
                   mono: [0, 2, 3, 4],
                   right: [2, 3, 4]
                 }),
@@ -460,7 +474,12 @@ export async function certificateDocx(d: CertificateData): Promise<Buffer> {
               ]
             : []),
           para('', { after: 300 }),
-          received
+          received,
+          // Word needs a paragraph after a closing table. Kept 1 pt high so it never starts a blank page.
+          new Paragraph({
+            spacing: { before: 0, after: 0, line: 20, lineRule: LineRuleType.EXACT },
+            children: [new TextRun({ text: '', size: 2 })]
+          })
         ]
       }
     ]

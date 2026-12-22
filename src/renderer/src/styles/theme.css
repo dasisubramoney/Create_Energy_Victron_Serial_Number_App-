@@ -78,6 +78,12 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* Checkboxes and radio buttons in ink, not Chromium's default blue. */
+  input[type='checkbox'],
+  input[type='radio'] {
+    accent-color: var(--color-ink);
+  }
+
   :focus-visible {
     outline: 2px solid var(--color-ink);
     outline-offset: 2px;
@@ -145,6 +151,10 @@
   }
   .btn-primary .key {
     color: var(--color-lime);
+  }
+  /* A disabled black button fades to grey; lime on grey fails contrast, so the hint goes white. */
+  .btn-primary:disabled .key {
+    color: var(--color-surface);
   }
 
   .ledger {

@@ -20,7 +20,7 @@ export function isAppUrl(raw: string): boolean {
 const PDF_VIEWER = 'chrome-extension://mhjfbmdgcfjbbpaeojofohoefgiehjai/'
 const CHROME_RESOURCES = 'chrome://resources/'
 
-/** True for a generated document (app://doc/...). Such pages never get the preload or IPC. */
+/** True for an exported document (app://doc/...). Such pages never get the preload or IPC. */
 export function isDocUrl(raw: string): boolean {
   return raw.startsWith(`${DOC_ORIGIN}/`)
 }
