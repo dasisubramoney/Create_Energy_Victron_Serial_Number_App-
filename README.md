@@ -4,11 +4,13 @@ Windows desktop app for the Create Energy stores team. It records which Victron 
 
 Fully offline. Each PC has its own database; PCs do not share data. The app never contacts PrestaShop or anything else.
 
-The full brief is in [BUILD_PROMPT.md](BUILD_PROMPT.md). Visual rules are in [DESIGN.md](DESIGN.md).
+The full brief is in [BUILD_PROMPT.md](BUILD_PROMPT.md). Visual rules are in [DESIGN.md](DESIGN.md). The one-page guide for the stores team is [docs/user-guide.pdf](docs/user-guide.pdf).
+
+For the developer who takes this over, in order of need: [Working on the app in VS Code](#working-on-the-app-in-vs-code), [Releasing an update](#releasing-an-update), [Where data lives](#where-data-lives), [Backups and restore](#backups-and-restore), [Updating the price list](#updating-the-price-list), [Adding products](#adding-products), [Editing the certificate](#editing-the-certificate), [One database per PC](#one-database-per-pc) and [Outstanding TODO items](#outstanding-todo-items).
 
 ## Status
 
-Phases 2 (foundation), 3 (data layer), 4 (importers), 5 (screens), 6 (export), 7 (data safety), 8 (hardening) and 9 (design audit) are done, plus counting units that have no serial number. What is left before release: a code signing certificate, and the install test on a clean client PC (checklist below).
+Phases 2 (foundation), 3 (data layer), 4 (importers), 5 (screens), 6 (export), 7 (data safety), 8 (hardening), 9 (design audit) and 10 (handover) are done, plus counting units that have no serial number. What is left before release: a code signing certificate, and the install test on a clean client PC (checklist below).
 
 ## What has been built
 
@@ -24,6 +26,7 @@ Phases 2 (foundation), 3 (data layer), 4 (importers), 5 (screens), 6 (export), 7
 | 7. Data safety      | Daily automatic backup, Back up now, restore from a listed backup or any file (safety copy first), 30-day retention, integrity check on every start and on request, a damaged database opens read-only with a link to restore.                                                                                                                                                                                                                    |
 | 8. Hardening        | Security tests, `npm audit` fixes, timings against every target in the brief, a forced-close test mid-batch, scaling tests at 125% and 150% (which found and fixed the scan panel covering the lines table on smaller screens), installer built and checked. See "Hardening checks".                                                                                                                                                              |
 | 9. Design audit     | Every screen and both certificate formats checked against the brief's section B. Fixed: the pulse line missing from the Word letterhead, a blank last page in Word, a header breaking mid-word in Word, the PDF footer falling back to Arial, default blue checkboxes and radio buttons, lime on a greyed-out button, a heading in the wrong font, a privacy note that promised a feature the screens do not offer, and more. See "Design audit". |
+| 10. Handover        | This README completed for the next developer (VS Code, releasing updates, the price list, products, editing the certificate, one database per PC, outstanding items) and a one-page guide for the stores team in `docs/`. Development runs now keep their data apart from an installed copy.                                                                                                                                                      |
 
 ## Screens
 
@@ -84,18 +87,34 @@ From an order, Ctrl+E opens the export screen. Choose the full order or one batc
 - Word uses IBM Plex Sans and IBM Plex Mono by name. On a PC without those fonts installed, Word shows a substitute; install the fonts from `src/renderer/src/assets/fonts` (OFL) to match the PDF.
 - The letterhead uses the company details in Settings. Empty fields are left off.
 
-## Setup
+## Working on the app in VS Code
 
-Needs Node 22.12 or newer (developed on Node 24) and npm. No Visual Studio build tools are needed.
+Needs Windows 10 or 11, Node 22.12 or newer (developed on Node 24) and npm. No Visual Studio build tools are needed: better-sqlite3 ships a prebuilt binary.
 
 ```
+git clone https://github.com/dasisubramoney/Create_Energy_Victron_Serial_Number_App-.git
+cd Create_Energy_Victron_Serial_Number_App-
 npm install
 npm run dev
 ```
 
-`npm run dev` opens the app window with live reload of the renderer. It uses your real user data folder (see "Where data lives").
+1. Open the folder in VS Code and install the recommended extensions when asked (ESLint, Prettier, Tailwind CSS IntelliSense, Vitest, Playwright). Saving a file formats it.
+2. `npm run dev` opens the app with live reload of the screens. A change in `src/main` or `src/preload` restarts the app.
+3. Development runs keep their data in `%APPDATA%\Create Energy Serials (development)`, apart from an installed copy, so working on a stores PC never touches its real orders. Delete that folder to start empty.
+4. To debug, use Run and Debug > "Main and renderer". Breakpoints work in `src/main` (Node debugger) and `src/renderer` (Chromium on port 9222).
+5. Tests: `npm test` for the unit tests, `npm run test:e2e` to build and drive the real app. In VS Code, the Testing panel runs single Vitest or Playwright tests. Copy the client's price list and the sample order into `brief/` first, or the tests that read them are skipped.
+6. Before each commit: `npm run lint`, `npm run typecheck`, `npm test`. Before each release, the whole list under "Releasing an update".
 
-Open the folder in VS Code and install the recommended extensions when prompted (ESLint, Prettier, Tailwind CSS IntelliSense, Vitest, Playwright).
+Where to change what:
+
+| To change                           | Look in                                                                                              |
+| ----------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| A screen                            | `src/renderer/src/pages`, shared parts in `src/renderer/src/components`                              |
+| A rule (quantities, locking, voids) | `src/main/data`, and the matching trigger in a new migration                                         |
+| The database                        | A new file in `src/main/db/migrations` (see "Database")                                              |
+| Something the screens can ask main  | `src/shared/ipc.ts` (channel), `src/shared/schemas` (Zod), `src/main/ipc.ts`, `src/preload/index.ts` |
+| Colours, type, spacing              | `src/renderer/src/styles/theme.css`, then `npm run contrast` and update DESIGN.md                    |
+| The certificate                     | See "Editing the certificate"                                                                        |
 
 ## Scripts
 
@@ -111,10 +130,7 @@ Open the folder in VS Code and install the recommended extensions when prompted 
 | `npm run dist`           | Build the Windows installer into `dist/`                                                       |
 | `npm run smoke:packaged` | Start the built `dist/win-unpacked` app three times: start-up time and lock-down checks        |
 | `npm run pulse-image`    | Redraw the letterhead pulse line for the Word certificate (`src/main/export/images/pulse.png`) |
-
-## Debugging in VS Code
-
-Run and Debug > "Main and renderer". Breakpoints work in `src/main` (Node debugger) and in `src/renderer` (attached to Chromium on port 9222).
+| `npm run user-guide`     | Print `docs/user-guide.html` to `docs/user-guide.pdf` (one A4 page) after changing the guide   |
 
 ## Layout
 
@@ -127,6 +143,7 @@ src/shared      Types, Zod schemas, CSP, time formatting, contrast checks
 tests/unit      Vitest
 e2e             Playwright tests against the built app (audit.spec.ts writes the design audit screenshots)
 build           Installer resources (icon)
+docs            One-page user guide for the stores team (HTML source and printed PDF)
 brief           Client files: the logo is in the repository; the price list and sample orders are not
 ```
 
@@ -150,7 +167,7 @@ Tests that read them skip when they are missing. Copy them into `brief/` to run 
 
 ## Hardening checks (Phase 8)
 
-Measured on the development PC (Windows 11) on 15 Dec 2026. The `timing:` lines in the test output give the numbers on any PC.
+Measured on the development PC (Windows 11) on 15 Dec 2026. The `timing:` lines in the test output give the numbers on any PC. Measure on an idle PC: on 22 Dec 2026, with other programs holding the CPU at about 70%, the same tests ran about three times slower (6.6 scans a second, search by status 464 ms, sample order import 2.1 s), so the tightest timing tests failed while every functional test passed.
 
 | Target (brief, section H)                                    | Measured                                                                                                                                                                           | Test                                                            |
 | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
@@ -255,7 +272,7 @@ better-sqlite3 13 ships N-API prebuilt binaries for Windows x64 inside the packa
 
 ## Where data lives
 
-`%APPDATA%\Create Energy Serials\create-energy-serials.sqlite` (plus `-wal` and `-shm` files while the app runs). The exact path is shown in Settings. Uninstalling keeps this folder.
+`%APPDATA%\Create Energy Serials\create-energy-serials.sqlite` (plus `-wal` and `-shm` files while the app runs). The exact path is shown in Settings. Uninstalling keeps this folder. Development runs use `%APPDATA%\Create Energy Serials (development)` instead.
 
 `backup-settings.json` in the same folder holds the backup folder and the last backup result. It lives outside the database so it survives a restore and can be read when the database is damaged.
 
@@ -293,7 +310,64 @@ set CSC_KEY_PASSWORD=...
 
 Needs a code signing certificate issued to Create Energy (OV, or EV to avoid SmartScreen reputation build-up). Without one the installer is unsigned and Windows SmartScreen shows "Windows protected your PC": users click "More info", then "Run anyway".
 
-## Open items
+## Releasing an update
+
+There is no auto-update (the app makes no network calls). A new version is a new installer, run over the old one on each PC.
+
+1. Change the version in `package.json` (`npm version patch --no-git-tag-version`, or `minor` for new features). Settings > Data on this PC shows it.
+2. If the database changed, the change is a new migration file. Never edit one that has shipped.
+3. Copy the price list and sample order into `brief/`, then run `npm run lint`, `npm run typecheck`, `npm test` and `npm run test:e2e`. All must pass with nothing skipped.
+4. If anything visual changed, run `npx playwright test e2e/audit.spec.ts` and look at `test-results/audit/`.
+5. Set the signing certificate (see "Code signing") and run `npm run dist`.
+6. Run `npm run smoke:packaged`: three starts of the built app, each under 3 seconds, locked down.
+7. Commit, then tag: `git tag v0.1.1` and `git push --tags`. Keep the installer from `dist/` with the release.
+8. On each PC: Settings > Backups > Back up now, close the app, run the new installer, open the app and check Settings shows the new version. Data, settings and backups are kept. Migrations run on first start and either finish or change nothing.
+
+An older installer cannot open a database a newer version has changed; it says so and changes nothing. To go back a version, restore the backup taken in step 8 after installing the older version.
+
+## Updating the price list
+
+When Victron publishes a new price list (quarterly), the stores team loads it themselves: Products > Update price list > pick the PDF. The dry run lists new products, changed descriptions, products missing from the new list and order references the list does not have; nothing is saved until Apply. Missing products stay active unless marked inactive. An order reference that is not in the list can be mapped to the list's reference.
+
+If a new list will not read (a changed layout), the parser is `src/main/import/pricelist-pdf.ts`, tested in `tests/unit/import/pricelist-parse.test.ts` against the real file. Add the new file to `brief/`, add its counts to the test, and fix the parser until both editions pass. As a fallback the team can load an `.xlsx` or `.csv` with columns reference, description and section.
+
+## Adding products
+
+There is no separate form to add a product. Products come from two places:
+
+- **The price list.** Every article number in it.
+- **Orders.** A reference on an order (imported or typed) that is not a product yet is added as one, with the description from the order line. It shows under "From orders, not in the list" on the Products screen until a price list has it, then becomes a price list product.
+
+A new product starts serial-tracked unless its reference starts with `ASS` (accessories, supplied by quantity). Switch it on the Products screen. A product with serials already captured cannot be switched to quantity only. The ASS rule is `defaultRequiresSerial` in `src/shared/serials.ts`; change it there once the client confirms which families need serials.
+
+## Editing the certificate
+
+Both formats are built from the same data (`src/main/data/certificate.ts`) and the same wording (`src/main/export/content.ts`). Change wording, column headings and notes in `content.ts` so the PDF and Word stay the same.
+
+| Part                                 | File                                                                                                                      |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| Company name, address, VAT and so on | Settings > Company and documents (no code change)                                                                         |
+| Logo                                 | `src/renderer/src/assets/create-energy-logo.png`; if its shape changes, update `LOGO_SIZE` in `src/main/export/assets.ts` |
+| PDF layout and styles                | `src/main/export/html.ts` (one HTML page printed to A4)                                                                   |
+| Word layout                          | `src/main/export/docx.ts` (the `docx` package; widths in twentieths of a point)                                           |
+| Pulse line under the letterhead      | `src/main/export/pulse.ts`, then `npm run pulse-image` for the Word copy                                                  |
+| File names                           | `src/main/export/naming.ts`                                                                                               |
+| CSV and Excel serial lists           | `buildSerialList` in `src/main/data/certificate.ts`, `src/main/export/sheet.ts`                                           |
+
+Then run `npx vitest run tests/unit/export` and `npx playwright test e2e/audit.spec.ts`, and check `test-results/audit/certificate.pdf` and `certificate.docx`. Look at the Word file in Word itself, not a viewer.
+
+## One database per PC
+
+Each PC has its own database. PCs do not share orders, serials or certificate numbers, and nothing is synchronised. The consequences, all told to the user in Settings:
+
+- Serialise each order on one PC. Another PC does not see its batches.
+- A serial is checked for duplicates only against the PC it is scanned on, so the same unit could be captured on two PCs.
+- Certificate numbers carry the PC code (`SC-ST1-2026-0001`), so two PCs never issue the same number. Give each PC its own code in Settings.
+- Backups from several PCs can share one OneDrive folder; their names carry the PC code. Restoring another PC's backup brings its orders but keeps this PC's id, name and code.
+
+Every row has a UUID v7 id and a `pc_id`, so the data can be merged into one shared database later without renumbering, if the client asks for that.
+
+## Outstanding TODO items
 
 To settle with Create Energy before release:
 

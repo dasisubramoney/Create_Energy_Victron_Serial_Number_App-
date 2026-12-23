@@ -14,6 +14,12 @@ const DATABASE_FILE = 'create-energy-serials.sqlite'
 
 registerSchemePrivileges()
 
+// A development run (npm run dev) keeps its data apart from an installed copy on the same PC, so working
+// on the app never touches a stores PC's real orders. Tests pass --user-data-dir and keep their own folder.
+if (!app.isPackaged && !app.commandLine.hasSwitch('user-data-dir')) {
+  app.setPath('userData', join(app.getPath('appData'), 'Create Energy Serials (development)'))
+}
+
 // One copy of the app per PC: two copies writing to the same database would fight over it.
 if (!app.requestSingleInstanceLock()) {
   app.quit()

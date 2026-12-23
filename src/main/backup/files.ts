@@ -55,6 +55,16 @@ function freeName(folder: string, name: string): string {
  * Makes the file a standalone single file (no -wal beside it) and checks it. Throws if the
  * check fails. Returns the schema version.
  */
+function removeSidecars(path: string): void {
+  for (const suffix of ['-wal', '-shm', '-journal']) {
+    try {
+      rmSync(`${path}${suffix}`, { force: true, maxRetries: 5, retryDelay: 100 })
+    } catch {
+      // Still held after the retries: harmless, and the next backup tries again under its own name.
+    }
+  }
+}
+
 export function sealAndCheck(path: string): number {
   const copy = new Database(path, { fileMustExist: true })
   try {
@@ -82,9 +92,12 @@ export async function writeBackup(db: Database.Database, folder: string, name: s
     renameSync(part, join(folder, finalName))
   } catch (error) {
     rmSync(part, { force: true })
-    rmSync(`${part}-journal`, { force: true })
+    removeSidecars(part)
     throw error
   }
+  // SQLite deletes these when the copy is sealed, but a virus scan can hold one open for a moment and the
+  // delete then fails quietly. They do not match the backup names, so pruning would never clear them.
+  removeSidecars(part)
   return join(folder, finalName)
 }
 

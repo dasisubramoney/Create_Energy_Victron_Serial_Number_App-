@@ -18,7 +18,8 @@
     "contrast": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/contrast.mts",
     "dist": "npm run build && electron-builder --win --x64",
     "smoke:packaged": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/smoke-packaged.mts",
-    "pulse-image": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pulse-image.mts"
+    "pulse-image": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/pulse-image.mts",
+    "user-guide": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/user-guide.mts"
   },
   "dependencies": {
     "better-sqlite3": "13.2.0",
